@@ -19,8 +19,11 @@ package env
 import "flag"
 
 var InstalledNamespace string
+var ReportsDir string
 
 func init() {
 	flag.StringVar(&InstalledNamespace, "installed-namespace", "kubevirt-ipam-controller-system",
-		"Namespace where the IPAM controller is installed")
+		"Namespace name where the IPAM controller is installed")
+	flag.StringVar(&ReportsDir, "reports-dir", "../../.output",
+		"the path for tests reporter such as junit xml, pod logs")
 }

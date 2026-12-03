@@ -209,6 +209,13 @@ cd test
 ginkgo -v ./e2e -- --installed-namespace=my-controller-namespace
 ```
 
+Test suite parameters: 
+| Flag | Configuration | Default |
+| --- | --- | --- |
+| `installed-namesapce` | Kubevirt IPAM controller namespce | `kubevirt-ipam-controler-system` |
+| `report-dir` | Test reports directory | `test/e2e/_output` |
+
+
 ## License
 
 Copyright 2024.

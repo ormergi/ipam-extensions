@@ -34,8 +34,6 @@ import (
 	testenv "github.com/kubevirt/ipam-extensions/test/env"
 )
 
-const logsDir = "_output" // ./test/e2e/_output
-
 var _ = BeforeSuite(func() {
 	ctrl.SetLogger(zap.New(zap.WriteTo(GinkgoWriter), zap.UseDevMode(true)))
 	testenv.Start()
@@ -43,8 +41,8 @@ var _ = BeforeSuite(func() {
 
 // Run e2e tests using the Ginkgo runner.
 func TestE2E(t *testing.T) {
-	os.RemoveAll(logsDir)
-	if err := os.MkdirAll(logsDir, 0755); err != nil {
+	os.RemoveAll(testenv.ReportsDir)
+	if err := os.MkdirAll(testenv.ReportsDir, 0755); err != nil {
 		panic(fmt.Sprintf("Error creating directory: %v", err))
 	}
 
@@ -59,7 +57,7 @@ func logCommand(args []string, topic string, failureCount int) {
 		return
 	}
 
-	fileName := fmt.Sprintf(logsDir+"/%d_%d_%s.log", GinkgoParallelProcess(), failureCount, topic)
+	fileName := fmt.Sprintf(testenv.ReportsDir+"/%d_%d_%s.log", GinkgoParallelProcess(), failureCount, topic)
 	file, err := os.Create(fileName)
 	if err != nil {
 		fmt.Printf("Error running command %v, err %v\n", args, err)
