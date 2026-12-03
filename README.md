@@ -214,6 +214,7 @@ Test suite parameters:
 | --- | --- | --- |
 | `installed-namesapce` | Kubevirt IPAM controller namespce | `kubevirt-ipam-controler-system` |
 | `report-dir` | Test reports directory | `test/e2e/_output` |
+| `ovn-kubernetes-namespace` | OVN-Kubernetes namespace | `ovn-kubernetes` |
 
 
 ## License

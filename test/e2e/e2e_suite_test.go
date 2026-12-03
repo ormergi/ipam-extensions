@@ -69,7 +69,8 @@ func logCommand(args []string, topic string, failureCount int) {
 }
 
 func logOvnPods(failureCount int) {
-	args := []string{"get", "pods", "-n", "ovn-kubernetes", "--no-headers", "-o=custom-columns=NAME:.metadata.name"}
+	args := []string{"get", "pods", "-n", testenv.OVNKubernetesNamespace,
+		"--no-headers", "-o=custom-columns=NAME:.metadata.name"}
 	ovnK8sPods, stderr, err := kubectl(args...)
 	if err != nil {
 		fmt.Printf("Error running command kubectl %v, stderr %s, err %v\n", args, stderr, err)

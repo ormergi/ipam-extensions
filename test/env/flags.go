@@ -20,10 +20,13 @@ import "flag"
 
 var InstalledNamespace string
 var ReportsDir string
+var OVNKubernetesNamespace string
 
 func init() {
 	flag.StringVar(&InstalledNamespace, "installed-namespace", "kubevirt-ipam-controller-system",
 		"Namespace name where the IPAM controller is installed")
 	flag.StringVar(&ReportsDir, "reports-dir", "../../.output",
 		"the path for tests reporter such as junit xml, pod logs")
+	flag.StringVar(&OVNKubernetesNamespace, "ovn-kubernetes-namespace", "ovn-kubernetes",
+		"Namespace name where the OVN Kubernetes is installed")
 }
